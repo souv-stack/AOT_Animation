@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eren and Mikasa, in pixels</title>
+  <meta name="description" content="An interactive pixel animation of Eren and Mikasa. Move your cursor to scatter the pixels.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The animation draws here. It fills the whole window. -->
+  <canvas id="stage" aria-label="Pixel animation of Eren and Mikasa. Move the cursor to scatter the pixels." role="img"></canvas>
+
+  <!-- Source image. portrait.js reads its pixels. Hidden from view. -->
+  <img id="source" alt="" hidden>
+
+  <!-- Shown until the image is sampled and the first pixels appear. -->
+  <p id="status" role="status">Gathering pixels</p>
+
+  <!-- Shown if the page is opened straight from a folder instead of a local server. -->
+  <p id="error" role="alert" hidden>
+    The image could not be loaded. Make sure image-data.js is in the same folder as index.html.
+  </p>
+
+  <noscript>
+    <p class="fallback">This page needs JavaScript to draw the animation.</p>
+  </noscript>
+
+  <!-- Load order matters: portrait → particles → main -->
+  <script src="image-data.js"></script>
+  <script src="portrait.js" defer></script>
+  <script src="particles.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* ------------------------------------------------------------
+   style.css
+   Full-screen black stage for the pixel portrait.
+   The canvas does all the visual work; the CSS stays out of the way.
+   ------------------------------------------------------------ */
+
+:root {
+  --bg: #000;
+  --ink: #bdb6ae;       /* soft warm grey for the little text there is */
+  --ink-dim: #6f6a64;
+  --alert: #c0392b;     /* matches the scarf red used in the canvas */
+  box-sizing: border-box;
+  /* keep content clear of phone system bars */
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow: hidden;          /* the stage never scrolls */
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The animation surface. JS sets the real pixel size; CSS just fills the window. */
+#stage {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  cursor: crosshair;
+  touch-action: none;        /* finger drags push pixels instead of scrolling */
+}
+
+/* Loading message. JS adds .is-hidden once the first pixels are on screen. */
+#status {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+
+#status::after {
+  content: "";
+  animation: dots 1.2s steps(4, end) infinite;
+}
+
+@keyframes dots {
+  0%   { content: ""; }
+  25%  { content: "."; }
+  50%  { content: ".."; }
+  75%  { content: "..."; }
+}
+
+#status.is-hidden {
+  opacity: 0;
+}
+
+/* Shown when the image can't be read (page opened from file://). */
+#error,
+.fallback {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(32rem, calc(100% - 3rem));
+  margin: 0;
+  transform: translate(-50%, -50%);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--ink);
+}
+
+#error {
+  padding-left: 1rem;
+  border-left: 2px solid var(--alert);
+  text-align: left;
+}
+
+/* Honor the [hidden] attribute even though #error sets display via position */
+#error[hidden],
+#source[hidden] {
+  display: none;
+}
+
+/* Respect reduced-motion: stop the animated dots (JS also reads this
+   setting and can settle the pixels instantly). */
+@media (prefers-reduced-motion: reduce) {
+  #status::after {
+    animation: none;
+    content: "...";
+  }
+  #status {
+    transition: none;
+  }
+}
+
+/* Small screens: tighter message text */
+@media (max-width: 480px) {
+  #status {
+    font-size: 0.9375rem;
+  }
+  #error,
+  .fallback {
+    font-size: 1rem;
+  }
+}
