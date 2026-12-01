@@ -6,7 +6,7 @@ No libraries, no build step, no dependencies. It runs by simply opening `index.h
 
 ## Live demo
 
-**[https://souv-stack.github.io/eren-mikasa-pixel-art/](https://souv-stack.github.io/eren-mikasa-pixel-art/)**
+**[https://souv-stack.github.io/AOT_Animation/](https://souv-stack.github.io/AOT_Animation/)**
 
 ## What it does
 
@@ -61,7 +61,7 @@ No installation needed.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/souv-stack/eren-mikasa-pixel-art.git
+   git clone https://github.com/souv-stack/AOT_Animation.git
    ```
 2. Open the folder and double-click `index.html` to run it in your browser.
 
